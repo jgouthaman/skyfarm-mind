@@ -17,6 +17,8 @@ import { ManufacturingAgentError, InvalidManufacturingInputError } from "./manuf
 import { CertificationAgentError, InvalidCertificationInputError } from "./certificationAgentPipeline.ts";
 import { DocumentationAgentError, InvalidDocumentationInputError } from "./documentationAgentPipeline.ts";
 import { BernoulliAgentError, InvalidBernoulliInputError } from "./bernoulliAgentPipeline.ts";
+import { getUsageContext } from "@/lib/usage/usageContext";
+import { saveUserActivity } from "@/lib/usage/usageTracking";
 
 // Shared auth + response helpers for the 4 Mission Agent stage routes
 // (api.hangar.process-mission.*.ts) -- extracted so each route file stays a
@@ -74,7 +76,13 @@ export async function resolveUserId(request: Request): Promise<string> {
       "Unauthorized: a valid Authorization: Bearer <token> header is required",
     );
   }
-  return data.claims.sub;
+  const userId = data.claims.sub;
+  // Mission Hub -> Usage Report: AI calls in this request count towards this
+  // user, and they were active now. Best-effort, never throws.
+  const usage = getUsageContext();
+  if (usage) usage.userId = userId;
+  await saveUserActivity(userId);
+  return userId;
 }
 
 export function jsonResponse(body: unknown, status = 200): Response {

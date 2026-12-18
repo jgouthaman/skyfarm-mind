@@ -1,8 +1,8 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
-  Clock, BookUser, ClipboardList, GraduationCap, Users, Settings, Bell, Menu, X, LogOut,
-  ChevronDown, ChevronRight, Atom, Sparkles, AudioLines,
+  Clock, BookUser, ClipboardList, Users, Settings, Bell, Menu, X, LogOut,
+  ChevronDown, ChevronRight, Atom, Sparkles, AudioLines, BarChart3,
 } from "lucide-react";
 import { useMissionHubAuth } from "@/lib/mission-hub/context";
 import { type Vertical } from "@/lib/mission-hub/types";
@@ -92,8 +92,8 @@ type Section = "business" | "agents" | "upcoming" | "config";
 
 function getSectionFromPath(path: string, role?: string): Section | null {
   if (path.startsWith("/mission-hub/raman")) return "upcoming";
-  if (path === "/mission-hub/waitlist" || path === "/mission-hub/contacts" || path === "/mission-hub/academy-users" || path === "/mission-hub/service-requests") return "business";
-  if (path === "/mission-hub/users" || path === "/mission-hub/ai-providers" || path.startsWith("/mission-hub/settings")) return "config";
+  if (path === "/mission-hub/waitlist" || path === "/mission-hub/contacts" || path === "/mission-hub/service-requests") return "business";
+  if (path === "/mission-hub/users" || path === "/mission-hub/ai-providers" || path === "/mission-hub/usage-report" || path.startsWith("/mission-hub/settings")) return "config";
   if (path.startsWith("/mission-hub/agents")) return "agents";
   return null;
 }
@@ -160,7 +160,6 @@ function Sidebar({
             {openSection === "business" && (
               <>
                 <NavLink to="/mission-hub/waitlist" icon={Clock}    active={path === "/mission-hub/waitlist"} onClick={onClose}>The Hangar</NavLink>
-                <NavLink to="/mission-hub/academy-users" icon={GraduationCap} active={path === "/mission-hub/academy-users"} onClick={onClose}>Academy Users</NavLink>
                 <NavLink to="/mission-hub/contacts" icon={BookUser} active={path === "/mission-hub/contacts"} onClick={onClose}>Contacts</NavLink>
                 <NavLink to="/mission-hub/service-requests" icon={ClipboardList} active={path === "/mission-hub/service-requests"} onClick={onClose}>Service Requests</NavLink>
               </>
@@ -214,6 +213,11 @@ function Sidebar({
               {isAdmin && (
                 <NavLink to="/mission-hub/ai-providers" icon={Sparkles} active={path === "/mission-hub/ai-providers"} onClick={onClose}>
                   AI Providers
+                </NavLink>
+              )}
+              {isAdmin && (
+                <NavLink to="/mission-hub/usage-report" icon={BarChart3} active={path === "/mission-hub/usage-report"} onClick={onClose}>
+                  Usage Report
                 </NavLink>
               )}
               <NavLink to="/mission-hub/settings" icon={Settings} active={path === "/mission-hub/settings"} onClick={onClose}>

@@ -1,7 +1,15 @@
 import "./lib/error-capture";
 
+import { AsyncLocalStorage } from "node:async_hooks";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { registerUsageContextStore, type UsageContext } from "./lib/usage/usageContext";
+import { featureFromPath } from "./lib/usage/usageFeatures";
+
+// Lets the LLM gateway attribute tokens to a user and feature (Mission Hub
+// -> Usage Report); see usageContext.ts.
+const usageContext = new AsyncLocalStorage<UsageContext>();
+registerUsageContextStore(usageContext);
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -41,7 +49,10 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
+      const response = await usageContext.run(
+        { feature: featureFromPath(new URL(request.url).pathname), userId: null },
+        () => handler.fetch(request, env, ctx),
+      );
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);

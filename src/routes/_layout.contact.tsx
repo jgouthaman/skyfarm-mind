@@ -28,7 +28,7 @@ function ContactPage() {
             <p className="hgr-pub-sub">
               Whether you're building aircraft, flying them, or funding the next generation — OEMs,
               operators, defence and research programmes, institutions and investors — we'd like to hear
-              what you're working on. Early access to The Hangar, custom platform design, Academy
+              what you're working on. Early access to The Hangar, custom platform design,
               partnerships or pilots: start here.
             </p>
             <div className="hgr-pub-info-row">
