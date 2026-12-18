@@ -74,7 +74,6 @@ export function ContactForm() {
             <SelectItem value="custom-platform-design">Custom platform design (fixed-wing, VTOL, multirotor, stealth)</SelectItem>
             <SelectItem value="defence-government">Defence / government programme</SelectItem>
             <SelectItem value="oem-partnership">OEM or industry partnership</SelectItem>
-            <SelectItem value="academy-training">Academy / institutional training</SelectItem>
             <SelectItem value="investment">Investment</SelectItem>
             <SelectItem value="other">Other</SelectItem>
           </SelectContent>

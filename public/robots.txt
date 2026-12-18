@@ -5,7 +5,6 @@ Disallow: /t-h/
 # Signed-in apps and test pages: nothing to index
 Disallow: /the-hangar/
 Disallow: /mission-hub
-Disallow: /academy/
 Disallow: /pilot
 Disallow: /field
 Disallow: /auth/

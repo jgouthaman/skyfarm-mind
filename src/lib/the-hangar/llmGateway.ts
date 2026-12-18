@@ -7,11 +7,8 @@ import { getUsageContext } from "../usage/usageContext.ts";
 // intentExtraction.ts originally had inline.
 //
 // Calls Claude directly via the official Anthropic SDK — not the Lovable AI
-// gateway this file used before, and not academy/anthropic-client.ts's raw
-// fetch()-from-the-browser pattern (that file reads a client-exposed
-// VITE_ANTHROPIC_API_KEY, a real but separate/unrelated issue). This is
-// server-only code (see the note below), so the real ANTHROPIC_API_KEY is
-// safe to use here.
+// gateway this file used before. This is server-only code (see the note
+// below), so the real ANTHROPIC_API_KEY is safe to use here.
 //
 // Deliberately NOT a createServerFn itself — it's a plain async function
 // called from within each stage's own createServerFn handler (which is
@@ -555,8 +552,7 @@ export function sumUsage(...usages: (LlmUsage | null)[]): LlmUsage {
 }
 
 // Models sometimes wrap JSON-mode output in ```json fences anyway — strip
-// before JSON.parse. Same helper Stage 2.1 and Academy's Anthropic client
-// each had their own copy of; consolidated here.
+// before JSON.parse. Shared by every caller.
 export function stripJsonFences(text: string): string {
   return text
     .trim()
