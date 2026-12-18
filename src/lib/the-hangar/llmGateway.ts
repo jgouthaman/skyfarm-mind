@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { getUsageContext } from "../usage/usageContext.ts";
 
 // Shared LLM call helper for Mission Agent stages — extracted here so
 // Stage 2.2's three new LLM calls (decomposition; combined constraint+KPI)
@@ -53,6 +54,29 @@ export interface LlmGatewayResult {
   provider: LlmProvider | null;
 }
 
+// Logs one billed call for Mission Hub's Usage Report. Called as soon as a
+// provider replies, before the reply is judged usable: a refused, truncated
+// or empty reply still cost money. `model` is the model requested, which is
+// what usage/aiPricing.ts prices. Does nothing outside a web request (the
+// manual test scripts); never throws. Imported lazily for the same reason as
+// providerOrder below.
+async function recordUsage(
+  provider: LlmProvider,
+  model: string,
+  inputTokens = 0,
+  outputTokens = 0,
+  webSearches = 0,
+): Promise<void> {
+  const ctx = getUsageContext();
+  if (!ctx) return;
+  try {
+    const { saveAiUsage } = await import("../usage/usageTracking.ts");
+    await saveAiUsage(ctx, { provider, model, inputTokens, outputTokens, webSearches });
+  } catch (err) {
+    console.error("[usage] AI usage not recorded:", err);
+  }
+}
+
 async function callAnthropic(
   systemPrompt: string,
   userContent: string,
@@ -68,6 +92,7 @@ async function callAnthropic(
       system: systemPrompt,
       messages: [{ role: "user", content: userContent }],
     });
+    await recordUsage("anthropic", model ?? "claude-sonnet-5", response.usage.input_tokens, response.usage.output_tokens);
     const textBlock = response.content.find((block) => block.type === "text");
     if (!textBlock?.text) return null;
     return {
@@ -107,6 +132,7 @@ async function callGroq(
     });
     if (!res.ok) return null;
     const json = await res.json();
+    await recordUsage("groq", GROQ_FALLBACK_MODEL, json?.usage?.prompt_tokens, json?.usage?.completion_tokens);
     const content: string | undefined = json?.choices?.[0]?.message?.content;
     if (!content) return null;
     return {
@@ -176,6 +202,13 @@ export async function callClaude(params: {
       messages: params.messages,
       ...(params.tools ? { tools: params.tools, tool_choice: { type: "auto" as const } } : {}),
     });
+    await recordUsage(
+      "anthropic",
+      RAMAN_CLAUDE_MODEL,
+      message.usage.input_tokens,
+      message.usage.output_tokens,
+      message.usage.server_tool_use?.web_search_requests,
+    );
     if (message.stop_reason === "refusal") {
       return { ok: false, error: `Claude declined the request (${message.stop_details?.category ?? "no category"})` };
     }
@@ -303,6 +336,7 @@ async function groqTurn(messages: GroqMessage[], opts: TurnOpts): Promise<AgentT
     });
     const json = await res.json().catch(() => null);
     if (!res.ok) return { ok: false, provider: "groq", error: `Groq HTTP ${res.status}: ${json?.error?.message ?? "no details"}` };
+    await recordUsage("groq", GROQ_FALLBACK_MODEL, json?.usage?.prompt_tokens, json?.usage?.completion_tokens);
     const choice = json?.choices?.[0];
     const m = choice?.message;
     if (!m) return { ok: false, provider: "groq", error: "Groq returned no message" };

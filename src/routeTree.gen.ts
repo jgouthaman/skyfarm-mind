@@ -31,6 +31,7 @@ import { Route as MissionHubLoginRouteImport } from './routes/mission-hub.login'
 import { Route as MissionHubResetPasswordRouteImport } from './routes/mission-hub.reset-password'
 import { Route as MissionHubServiceRequestsRouteImport } from './routes/mission-hub.service-requests'
 import { Route as MissionHubSettingsRouteImport } from './routes/mission-hub.settings'
+import { Route as MissionHubUsageReportRouteImport } from './routes/mission-hub.usage-report'
 import { Route as MissionHubUsersRouteImport } from './routes/mission-hub.users'
 import { Route as MissionHubWaitlistRouteImport } from './routes/mission-hub.waitlist'
 import { Route as PilotIndexRouteImport } from './routes/pilot.index'
@@ -45,6 +46,7 @@ import { Route as TheHangarAgentsRouteImport } from './routes/the-hangar.agents'
 import { Route as TheHangarAircraftDesignRouteImport } from './routes/the-hangar.aircraft-design'
 import { Route as TheHangarBernoulliRouteImport } from './routes/the-hangar.bernoulli'
 import { Route as TheHangarCadDesignRouteImport } from './routes/the-hangar.cad-design'
+import { Route as TheHangarCadOutputsRouteImport } from './routes/the-hangar.cad-outputs'
 import { Route as TheHangarCertificationRouteImport } from './routes/the-hangar.certification'
 import { Route as TheHangarCfdAnalysisRouteImport } from './routes/the-hangar.cfd-analysis'
 import { Route as TheHangarConceptRouteImport } from './routes/the-hangar.concept'
@@ -86,6 +88,7 @@ import { Route as ApiHangarValidationsRouteImport } from './routes/api.hangar.va
 import { Route as ApiHangarVehicleDesignFilesRouteImport } from './routes/api.hangar.vehicle-design-files'
 import { Route as ApiHarnessCallRouteImport } from './routes/api.harness.call'
 import { Route as ApiMissionHubServiceEnquiriesRouteImport } from './routes/api.mission-hub.service-enquiries'
+import { Route as ApiMissionHubUsageReportRouteImport } from './routes/api.mission-hub.usage-report'
 import { Route as ApiServicesEnquiryRouteImport } from './routes/api.services.enquiry'
 import { Route as MissionHubAgentsBernoulliRouteImport } from './routes/mission-hub.agents.bernoulli'
 import { Route as MissionHubRamanIndexRouteImport } from './routes/mission-hub.raman.index'
@@ -252,6 +255,11 @@ const MissionHubSettingsRoute = MissionHubSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => MissionHubRoute,
 } as any)
+const MissionHubUsageReportRoute = MissionHubUsageReportRouteImport.update({
+  id: '/usage-report',
+  path: '/usage-report',
+  getParentRoute: () => MissionHubRoute,
+} as any)
 const MissionHubUsersRoute = MissionHubUsersRouteImport.update({
   id: '/users',
   path: '/users',
@@ -320,6 +328,11 @@ const TheHangarBernoulliRoute = TheHangarBernoulliRouteImport.update({
 const TheHangarCadDesignRoute = TheHangarCadDesignRouteImport.update({
   id: '/cad-design',
   path: '/cad-design',
+  getParentRoute: () => TheHangarRoute,
+} as any)
+const TheHangarCadOutputsRoute = TheHangarCadOutputsRouteImport.update({
+  id: '/cad-outputs',
+  path: '/cad-outputs',
   getParentRoute: () => TheHangarRoute,
 } as any)
 const TheHangarCertificationRoute = TheHangarCertificationRouteImport.update({
@@ -524,14 +537,20 @@ const ApiHangarVehicleDesignFilesRoute =
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiHarnessCallRoute = ApiHarnessCallRouteImport.update({
-  id: '/call',
-  path: '/call',
-  getParentRoute: () => ApiHarnessRoute,
+  id: '/api/harness/call',
+  path: '/api/harness/call',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiMissionHubServiceEnquiriesRoute =
   ApiMissionHubServiceEnquiriesRouteImport.update({
     id: '/api/mission-hub/service-enquiries',
     path: '/api/mission-hub/service-enquiries',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiMissionHubUsageReportRoute =
+  ApiMissionHubUsageReportRouteImport.update({
+    id: '/api/mission-hub/usage-report',
+    path: '/api/mission-hub/usage-report',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiServicesEnquiryRoute = ApiServicesEnquiryRouteImport.update({
@@ -875,6 +894,7 @@ export interface FileRoutesByFullPath {
   '/mission-hub/reset-password': typeof MissionHubResetPasswordRoute
   '/mission-hub/service-requests': typeof MissionHubServiceRequestsRoute
   '/mission-hub/settings': typeof MissionHubSettingsRoute
+  '/mission-hub/usage-report': typeof MissionHubUsageReportRoute
   '/mission-hub/users': typeof MissionHubUsersRoute
   '/mission-hub/waitlist': typeof MissionHubWaitlistRoute
   '/pilot/login': typeof PilotLoginRoute
@@ -886,6 +906,7 @@ export interface FileRoutesByFullPath {
   '/the-hangar/aircraft-design': typeof TheHangarAircraftDesignRoute
   '/the-hangar/bernoulli': typeof TheHangarBernoulliRoute
   '/the-hangar/cad-design': typeof TheHangarCadDesignRoute
+  '/the-hangar/cad-outputs': typeof TheHangarCadOutputsRoute
   '/the-hangar/certification': typeof TheHangarCertificationRoute
   '/the-hangar/cfd-analysis': typeof TheHangarCfdAnalysisRoute
   '/the-hangar/concept': typeof TheHangarConceptRoute
@@ -932,6 +953,7 @@ export interface FileRoutesByFullPath {
   '/api/hangar/vehicle-design-files': typeof ApiHangarVehicleDesignFilesRoute
   '/api/harness/call': typeof ApiHarnessCallRoute
   '/api/mission-hub/service-enquiries': typeof ApiMissionHubServiceEnquiriesRoute
+  '/api/mission-hub/usage-report': typeof ApiMissionHubUsageReportRoute
   '/api/services/enquiry': typeof ApiServicesEnquiryRoute
   '/mission-hub/agents/bernoulli': typeof MissionHubAgentsBernoulliRoute
   '/mission-hub/raman/$engagementId': typeof MissionHubRamanEngagementIdRoute
@@ -1003,6 +1025,7 @@ export interface FileRoutesByTo {
   '/mission-hub/reset-password': typeof MissionHubResetPasswordRoute
   '/mission-hub/service-requests': typeof MissionHubServiceRequestsRoute
   '/mission-hub/settings': typeof MissionHubSettingsRoute
+  '/mission-hub/usage-report': typeof MissionHubUsageReportRoute
   '/mission-hub/users': typeof MissionHubUsersRoute
   '/mission-hub/waitlist': typeof MissionHubWaitlistRoute
   '/pilot/login': typeof PilotLoginRoute
@@ -1014,6 +1037,7 @@ export interface FileRoutesByTo {
   '/the-hangar/aircraft-design': typeof TheHangarAircraftDesignRoute
   '/the-hangar/bernoulli': typeof TheHangarBernoulliRoute
   '/the-hangar/cad-design': typeof TheHangarCadDesignRoute
+  '/the-hangar/cad-outputs': typeof TheHangarCadOutputsRoute
   '/the-hangar/certification': typeof TheHangarCertificationRoute
   '/the-hangar/cfd-analysis': typeof TheHangarCfdAnalysisRoute
   '/the-hangar/concept': typeof TheHangarConceptRoute
@@ -1061,6 +1085,7 @@ export interface FileRoutesByTo {
   '/api/hangar/vehicle-design-files': typeof ApiHangarVehicleDesignFilesRoute
   '/api/harness/call': typeof ApiHarnessCallRoute
   '/api/mission-hub/service-enquiries': typeof ApiMissionHubServiceEnquiriesRoute
+  '/api/mission-hub/usage-report': typeof ApiMissionHubUsageReportRoute
   '/api/services/enquiry': typeof ApiServicesEnquiryRoute
   '/mission-hub/agents/bernoulli': typeof MissionHubAgentsBernoulliRoute
   '/mission-hub/raman/$engagementId': typeof MissionHubRamanEngagementIdRoute
@@ -1138,6 +1163,7 @@ export interface FileRoutesById {
   '/mission-hub/reset-password': typeof MissionHubResetPasswordRoute
   '/mission-hub/service-requests': typeof MissionHubServiceRequestsRoute
   '/mission-hub/settings': typeof MissionHubSettingsRoute
+  '/mission-hub/usage-report': typeof MissionHubUsageReportRoute
   '/mission-hub/users': typeof MissionHubUsersRoute
   '/mission-hub/waitlist': typeof MissionHubWaitlistRoute
   '/pilot/login': typeof PilotLoginRoute
@@ -1149,6 +1175,7 @@ export interface FileRoutesById {
   '/the-hangar/aircraft-design': typeof TheHangarAircraftDesignRoute
   '/the-hangar/bernoulli': typeof TheHangarBernoulliRoute
   '/the-hangar/cad-design': typeof TheHangarCadDesignRoute
+  '/the-hangar/cad-outputs': typeof TheHangarCadOutputsRoute
   '/the-hangar/certification': typeof TheHangarCertificationRoute
   '/the-hangar/cfd-analysis': typeof TheHangarCfdAnalysisRoute
   '/the-hangar/concept': typeof TheHangarConceptRoute
@@ -1196,6 +1223,7 @@ export interface FileRoutesById {
   '/api/hangar/vehicle-design-files': typeof ApiHangarVehicleDesignFilesRoute
   '/api/harness/call': typeof ApiHarnessCallRoute
   '/api/mission-hub/service-enquiries': typeof ApiMissionHubServiceEnquiriesRoute
+  '/api/mission-hub/usage-report': typeof ApiMissionHubUsageReportRoute
   '/api/services/enquiry': typeof ApiServicesEnquiryRoute
   '/mission-hub/agents/bernoulli': typeof MissionHubAgentsBernoulliRoute
   '/mission-hub/raman/$engagementId': typeof MissionHubRamanEngagementIdRoute
@@ -1274,6 +1302,7 @@ export interface FileRouteTypes {
     | '/mission-hub/reset-password'
     | '/mission-hub/service-requests'
     | '/mission-hub/settings'
+    | '/mission-hub/usage-report'
     | '/mission-hub/users'
     | '/mission-hub/waitlist'
     | '/pilot/login'
@@ -1285,6 +1314,7 @@ export interface FileRouteTypes {
     | '/the-hangar/aircraft-design'
     | '/the-hangar/bernoulli'
     | '/the-hangar/cad-design'
+    | '/the-hangar/cad-outputs'
     | '/the-hangar/certification'
     | '/the-hangar/cfd-analysis'
     | '/the-hangar/concept'
@@ -1331,6 +1361,7 @@ export interface FileRouteTypes {
     | '/api/hangar/vehicle-design-files'
     | '/api/harness/call'
     | '/api/mission-hub/service-enquiries'
+    | '/api/mission-hub/usage-report'
     | '/api/services/enquiry'
     | '/mission-hub/agents/bernoulli'
     | '/mission-hub/raman/$engagementId'
@@ -1402,6 +1433,7 @@ export interface FileRouteTypes {
     | '/mission-hub/reset-password'
     | '/mission-hub/service-requests'
     | '/mission-hub/settings'
+    | '/mission-hub/usage-report'
     | '/mission-hub/users'
     | '/mission-hub/waitlist'
     | '/pilot/login'
@@ -1413,6 +1445,7 @@ export interface FileRouteTypes {
     | '/the-hangar/aircraft-design'
     | '/the-hangar/bernoulli'
     | '/the-hangar/cad-design'
+    | '/the-hangar/cad-outputs'
     | '/the-hangar/certification'
     | '/the-hangar/cfd-analysis'
     | '/the-hangar/concept'
@@ -1460,6 +1493,7 @@ export interface FileRouteTypes {
     | '/api/hangar/vehicle-design-files'
     | '/api/harness/call'
     | '/api/mission-hub/service-enquiries'
+    | '/api/mission-hub/usage-report'
     | '/api/services/enquiry'
     | '/mission-hub/agents/bernoulli'
     | '/mission-hub/raman/$engagementId'
@@ -1536,6 +1570,7 @@ export interface FileRouteTypes {
     | '/mission-hub/reset-password'
     | '/mission-hub/service-requests'
     | '/mission-hub/settings'
+    | '/mission-hub/usage-report'
     | '/mission-hub/users'
     | '/mission-hub/waitlist'
     | '/pilot/login'
@@ -1547,6 +1582,7 @@ export interface FileRouteTypes {
     | '/the-hangar/aircraft-design'
     | '/the-hangar/bernoulli'
     | '/the-hangar/cad-design'
+    | '/the-hangar/cad-outputs'
     | '/the-hangar/certification'
     | '/the-hangar/cfd-analysis'
     | '/the-hangar/concept'
@@ -1594,6 +1630,7 @@ export interface FileRouteTypes {
     | '/api/hangar/vehicle-design-files'
     | '/api/harness/call'
     | '/api/mission-hub/service-enquiries'
+    | '/api/mission-hub/usage-report'
     | '/api/services/enquiry'
     | '/mission-hub/agents/bernoulli'
     | '/mission-hub/raman/$engagementId'
@@ -1685,7 +1722,9 @@ export interface RootRouteChildren {
   ApiHangarStructuralsRoute: typeof ApiHangarStructuralsRoute
   ApiHangarValidationsRoute: typeof ApiHangarValidationsRoute
   ApiHangarVehicleDesignFilesRoute: typeof ApiHangarVehicleDesignFilesRoute
+  ApiHarnessCallRoute: typeof ApiHarnessCallRoute
   ApiMissionHubServiceEnquiriesRoute: typeof ApiMissionHubServiceEnquiriesRoute
+  ApiMissionHubUsageReportRoute: typeof ApiMissionHubUsageReportRoute
   ApiServicesEnquiryRoute: typeof ApiServicesEnquiryRoute
   ApiHangarProcessBernoulliReviewRoute: typeof ApiHangarProcessBernoulliReviewRoute
   ApiHangarProcessCadDesignModelGenerationRoute: typeof ApiHangarProcessCadDesignModelGenerationRoute
@@ -1881,6 +1920,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MissionHubSettingsRouteImport
       parentRoute: typeof MissionHubRoute
     }
+    '/mission-hub/usage-report': {
+      id: '/mission-hub/usage-report'
+      path: '/usage-report'
+      fullPath: '/mission-hub/usage-report'
+      preLoaderRoute: typeof MissionHubUsageReportRouteImport
+      parentRoute: typeof MissionHubRoute
+    }
     '/mission-hub/users': {
       id: '/mission-hub/users'
       path: '/users'
@@ -1977,6 +2023,13 @@ declare module '@tanstack/react-router' {
       path: '/cad-design'
       fullPath: '/the-hangar/cad-design'
       preLoaderRoute: typeof TheHangarCadDesignRouteImport
+      parentRoute: typeof TheHangarRoute
+    }
+    '/the-hangar/cad-outputs': {
+      id: '/the-hangar/cad-outputs'
+      path: '/cad-outputs'
+      fullPath: '/the-hangar/cad-outputs'
+      preLoaderRoute: typeof TheHangarCadOutputsRouteImport
       parentRoute: typeof TheHangarRoute
     }
     '/the-hangar/certification': {
@@ -2254,16 +2307,23 @@ declare module '@tanstack/react-router' {
     }
     '/api/harness/call': {
       id: '/api/harness/call'
-      path: '/call'
+      path: '/api/harness/call'
       fullPath: '/api/harness/call'
       preLoaderRoute: typeof ApiHarnessCallRouteImport
-      parentRoute: typeof ApiHarnessRoute
+      parentRoute: typeof rootRouteImport
     }
     '/api/mission-hub/service-enquiries': {
       id: '/api/mission-hub/service-enquiries'
       path: '/api/mission-hub/service-enquiries'
       fullPath: '/api/mission-hub/service-enquiries'
       preLoaderRoute: typeof ApiMissionHubServiceEnquiriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mission-hub/usage-report': {
+      id: '/api/mission-hub/usage-report'
+      path: '/api/mission-hub/usage-report'
+      fullPath: '/api/mission-hub/usage-report'
+      preLoaderRoute: typeof ApiMissionHubUsageReportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/services/enquiry': {
@@ -2705,6 +2765,7 @@ interface MissionHubRouteChildren {
   MissionHubResetPasswordRoute: typeof MissionHubResetPasswordRoute
   MissionHubServiceRequestsRoute: typeof MissionHubServiceRequestsRoute
   MissionHubSettingsRoute: typeof MissionHubSettingsRoute
+  MissionHubUsageReportRoute: typeof MissionHubUsageReportRoute
   MissionHubUsersRoute: typeof MissionHubUsersRoute
   MissionHubWaitlistRoute: typeof MissionHubWaitlistRoute
   MissionHubIndexRoute: typeof MissionHubIndexRoute
@@ -2724,6 +2785,7 @@ const MissionHubRouteChildren: MissionHubRouteChildren = {
   MissionHubResetPasswordRoute: MissionHubResetPasswordRoute,
   MissionHubServiceRequestsRoute: MissionHubServiceRequestsRoute,
   MissionHubSettingsRoute: MissionHubSettingsRoute,
+  MissionHubUsageReportRoute: MissionHubUsageReportRoute,
   MissionHubUsersRoute: MissionHubUsersRoute,
   MissionHubWaitlistRoute: MissionHubWaitlistRoute,
   MissionHubIndexRoute: MissionHubIndexRoute,
@@ -2765,6 +2827,7 @@ interface TheHangarRouteChildren {
   TheHangarAircraftDesignRoute: typeof TheHangarAircraftDesignRoute
   TheHangarBernoulliRoute: typeof TheHangarBernoulliRoute
   TheHangarCadDesignRoute: typeof TheHangarCadDesignRoute
+  TheHangarCadOutputsRoute: typeof TheHangarCadOutputsRoute
   TheHangarCertificationRoute: typeof TheHangarCertificationRoute
   TheHangarCfdAnalysisRoute: typeof TheHangarCfdAnalysisRoute
   TheHangarConceptRoute: typeof TheHangarConceptRoute
@@ -2787,6 +2850,7 @@ const TheHangarRouteChildren: TheHangarRouteChildren = {
   TheHangarAircraftDesignRoute: TheHangarAircraftDesignRoute,
   TheHangarBernoulliRoute: TheHangarBernoulliRoute,
   TheHangarCadDesignRoute: TheHangarCadDesignRoute,
+  TheHangarCadOutputsRoute: TheHangarCadOutputsRoute,
   TheHangarCertificationRoute: TheHangarCertificationRoute,
   TheHangarCfdAnalysisRoute: TheHangarCfdAnalysisRoute,
   TheHangarConceptRoute: TheHangarConceptRoute,
@@ -2905,7 +2969,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiHangarStructuralsRoute: ApiHangarStructuralsRoute,
   ApiHangarValidationsRoute: ApiHangarValidationsRoute,
   ApiHangarVehicleDesignFilesRoute: ApiHangarVehicleDesignFilesRoute,
+  ApiHarnessCallRoute: ApiHarnessCallRoute,
   ApiMissionHubServiceEnquiriesRoute: ApiMissionHubServiceEnquiriesRoute,
+  ApiMissionHubUsageReportRoute: ApiMissionHubUsageReportRoute,
   ApiServicesEnquiryRoute: ApiServicesEnquiryRoute,
   ApiHangarProcessBernoulliReviewRoute: ApiHangarProcessBernoulliReviewRoute,
   ApiHangarProcessCadDesignModelGenerationRoute:
