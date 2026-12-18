@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteImport } from './routes/_layout'
-import { Route as AcademyRouteImport } from './routes/academy'
 import { Route as FieldRouteImport } from './routes/field'
 import { Route as MissionHubRouteImport } from './routes/mission-hub'
 import { Route as PilotRouteImport } from './routes/pilot'
@@ -20,10 +19,7 @@ import { Route as LayoutIndexRouteImport } from './routes/_layout.index'
 import { Route as LayoutAboutRouteImport } from './routes/_layout.about'
 import { Route as LayoutContactRouteImport } from './routes/_layout.contact'
 import { Route as LayoutServicesRouteImport } from './routes/_layout.services'
-import { Route as AcademyIndexRouteImport } from './routes/academy.index'
-import { Route as AcademyDashboardRouteImport } from './routes/academy.dashboard'
 import { Route as MissionHubIndexRouteImport } from './routes/mission-hub.index'
-import { Route as MissionHubAcademyUsersRouteImport } from './routes/mission-hub.academy-users'
 import { Route as MissionHubAiProvidersRouteImport } from './routes/mission-hub.ai-providers'
 import { Route as MissionHubContactsRouteImport } from './routes/mission-hub.contacts'
 import { Route as MissionHubDashboardRouteImport } from './routes/mission-hub.dashboard'
@@ -31,6 +27,7 @@ import { Route as MissionHubLoginRouteImport } from './routes/mission-hub.login'
 import { Route as MissionHubResetPasswordRouteImport } from './routes/mission-hub.reset-password'
 import { Route as MissionHubServiceRequestsRouteImport } from './routes/mission-hub.service-requests'
 import { Route as MissionHubSettingsRouteImport } from './routes/mission-hub.settings'
+import { Route as MissionHubUsageReportRouteImport } from './routes/mission-hub.usage-report'
 import { Route as MissionHubUsersRouteImport } from './routes/mission-hub.users'
 import { Route as MissionHubWaitlistRouteImport } from './routes/mission-hub.waitlist'
 import { Route as PilotIndexRouteImport } from './routes/pilot.index'
@@ -45,6 +42,7 @@ import { Route as TheHangarAgentsRouteImport } from './routes/the-hangar.agents'
 import { Route as TheHangarAircraftDesignRouteImport } from './routes/the-hangar.aircraft-design'
 import { Route as TheHangarBernoulliRouteImport } from './routes/the-hangar.bernoulli'
 import { Route as TheHangarCadDesignRouteImport } from './routes/the-hangar.cad-design'
+import { Route as TheHangarCadOutputsRouteImport } from './routes/the-hangar.cad-outputs'
 import { Route as TheHangarCertificationRouteImport } from './routes/the-hangar.certification'
 import { Route as TheHangarCfdAnalysisRouteImport } from './routes/the-hangar.cfd-analysis'
 import { Route as TheHangarConceptRouteImport } from './routes/the-hangar.concept'
@@ -86,6 +84,7 @@ import { Route as ApiHangarValidationsRouteImport } from './routes/api.hangar.va
 import { Route as ApiHangarVehicleDesignFilesRouteImport } from './routes/api.hangar.vehicle-design-files'
 import { Route as ApiHarnessCallRouteImport } from './routes/api.harness.call'
 import { Route as ApiMissionHubServiceEnquiriesRouteImport } from './routes/api.mission-hub.service-enquiries'
+import { Route as ApiMissionHubUsageReportRouteImport } from './routes/api.mission-hub.usage-report'
 import { Route as ApiServicesEnquiryRouteImport } from './routes/api.services.enquiry'
 import { Route as MissionHubAgentsBernoulliRouteImport } from './routes/mission-hub.agents.bernoulli'
 import { Route as MissionHubRamanIndexRouteImport } from './routes/mission-hub.raman.index'
@@ -93,7 +92,6 @@ import { Route as MissionHubRamanEngagementIdRouteImport } from './routes/missio
 import { Route as MissionHubRamanPropellersRouteImport } from './routes/mission-hub.raman.propellers'
 import { Route as PilotMissionsIndexRouteImport } from './routes/pilot.missions.index'
 import { Route as PilotMissionsIdRouteImport } from './routes/pilot.missions.$id'
-import { Route as AcademyCoursesSlugLearnRouteImport } from './routes/academy.courses.$slug.learn'
 import { Route as ApiHangarProcessBernoulliReviewRouteImport } from './routes/api.hangar.process-bernoulli.review'
 import { Route as ApiHangarProcessCadDesignModelGenerationRouteImport } from './routes/api.hangar.process-cad-design.model-generation'
 import { Route as ApiHangarProcessCertificationRegulatoryMappingRouteImport } from './routes/api.hangar.process-certification.regulatory-mapping'
@@ -127,9 +125,6 @@ import { Route as ApiHangarRamanVehiclesRouteImport } from './routes/api.hangar.
 import { Route as ApiHangarVehicleDesignRunRouteImport } from './routes/api.hangar.vehicle-design.run'
 import { Route as ApiHangarVehicleDesignSaveRouteImport } from './routes/api.hangar.vehicle-design.save'
 import { Route as MissionHubRamanVerifyCodeRouteImport } from './routes/mission-hub.raman.verify.$code'
-import { Route as AcademyCoursesSlugModulesModuleIdRouteImport } from './routes/academy.courses.$slug.modules.$moduleId'
-import { Route as AcademyModuleModuleIdLessonLessonIdRouteImport } from './routes/academy.module.$moduleId.lesson.$lessonId'
-import { Route as AcademyModuleModuleIdQuizQuizIdRouteImport } from './routes/academy.module.$moduleId.quiz.$quizId'
 import { Route as ApiHangarRamanEngagementsIdRouteImport } from './routes/api.hangar.raman.engagements.$id'
 import { Route as ApiHangarRamanLeverRangesEngagementIdRouteImport } from './routes/api.hangar.raman.lever-ranges.$engagementId'
 import { Route as ApiHangarRamanPropellersLoadRouteImport } from './routes/api.hangar.raman.propellers.load'
@@ -144,11 +139,6 @@ import { Route as ApiHangarRamanReportsEngagementIdTypeRouteImport } from './rou
 
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AcademyRoute = AcademyRouteImport.update({
-  id: '/academy',
-  path: '/academy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FieldRoute = FieldRouteImport.update({
@@ -196,24 +186,9 @@ const LayoutServicesRoute = LayoutServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => LayoutRoute,
 } as any)
-const AcademyIndexRoute = AcademyIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AcademyRoute,
-} as any)
-const AcademyDashboardRoute = AcademyDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AcademyRoute,
-} as any)
 const MissionHubIndexRoute = MissionHubIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => MissionHubRoute,
-} as any)
-const MissionHubAcademyUsersRoute = MissionHubAcademyUsersRouteImport.update({
-  id: '/academy-users',
-  path: '/academy-users',
   getParentRoute: () => MissionHubRoute,
 } as any)
 const MissionHubAiProvidersRoute = MissionHubAiProvidersRouteImport.update({
@@ -250,6 +225,11 @@ const MissionHubServiceRequestsRoute =
 const MissionHubSettingsRoute = MissionHubSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => MissionHubRoute,
+} as any)
+const MissionHubUsageReportRoute = MissionHubUsageReportRouteImport.update({
+  id: '/usage-report',
+  path: '/usage-report',
   getParentRoute: () => MissionHubRoute,
 } as any)
 const MissionHubUsersRoute = MissionHubUsersRouteImport.update({
@@ -320,6 +300,11 @@ const TheHangarBernoulliRoute = TheHangarBernoulliRouteImport.update({
 const TheHangarCadDesignRoute = TheHangarCadDesignRouteImport.update({
   id: '/cad-design',
   path: '/cad-design',
+  getParentRoute: () => TheHangarRoute,
+} as any)
+const TheHangarCadOutputsRoute = TheHangarCadOutputsRouteImport.update({
+  id: '/cad-outputs',
+  path: '/cad-outputs',
   getParentRoute: () => TheHangarRoute,
 } as any)
 const TheHangarCertificationRoute = TheHangarCertificationRouteImport.update({
@@ -524,14 +509,20 @@ const ApiHangarVehicleDesignFilesRoute =
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiHarnessCallRoute = ApiHarnessCallRouteImport.update({
-  id: '/call',
-  path: '/call',
-  getParentRoute: () => ApiHarnessRoute,
+  id: '/api/harness/call',
+  path: '/api/harness/call',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiMissionHubServiceEnquiriesRoute =
   ApiMissionHubServiceEnquiriesRouteImport.update({
     id: '/api/mission-hub/service-enquiries',
     path: '/api/mission-hub/service-enquiries',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiMissionHubUsageReportRoute =
+  ApiMissionHubUsageReportRouteImport.update({
+    id: '/api/mission-hub/usage-report',
+    path: '/api/mission-hub/usage-report',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiServicesEnquiryRoute = ApiServicesEnquiryRouteImport.update({
@@ -571,11 +562,6 @@ const PilotMissionsIdRoute = PilotMissionsIdRouteImport.update({
   id: '/missions/$id',
   path: '/missions/$id',
   getParentRoute: () => PilotRoute,
-} as any)
-const AcademyCoursesSlugLearnRoute = AcademyCoursesSlugLearnRouteImport.update({
-  id: '/courses/$slug/learn',
-  path: '/courses/$slug/learn',
-  getParentRoute: () => AcademyRoute,
 } as any)
 const ApiHangarProcessBernoulliReviewRoute =
   ApiHangarProcessBernoulliReviewRouteImport.update({
@@ -770,24 +756,6 @@ const MissionHubRamanVerifyCodeRoute =
     path: '/raman/verify/$code',
     getParentRoute: () => MissionHubRoute,
   } as any)
-const AcademyCoursesSlugModulesModuleIdRoute =
-  AcademyCoursesSlugModulesModuleIdRouteImport.update({
-    id: '/courses/$slug/modules/$moduleId',
-    path: '/courses/$slug/modules/$moduleId',
-    getParentRoute: () => AcademyRoute,
-  } as any)
-const AcademyModuleModuleIdLessonLessonIdRoute =
-  AcademyModuleModuleIdLessonLessonIdRouteImport.update({
-    id: '/module/$moduleId/lesson/$lessonId',
-    path: '/module/$moduleId/lesson/$lessonId',
-    getParentRoute: () => AcademyRoute,
-  } as any)
-const AcademyModuleModuleIdQuizQuizIdRoute =
-  AcademyModuleModuleIdQuizQuizIdRouteImport.update({
-    id: '/module/$moduleId/quiz/$quizId',
-    path: '/module/$moduleId/quiz/$quizId',
-    getParentRoute: () => AcademyRoute,
-  } as any)
 const ApiHangarRamanEngagementsIdRoute =
   ApiHangarRamanEngagementsIdRouteImport.update({
     id: '/$id',
@@ -857,7 +825,6 @@ const ApiHangarRamanReportsEngagementIdTypeRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
-  '/academy': typeof AcademyRouteWithChildren
   '/field': typeof FieldRoute
   '/mission-hub': typeof MissionHubRouteWithChildren
   '/pilot': typeof PilotRouteWithChildren
@@ -866,8 +833,6 @@ export interface FileRoutesByFullPath {
   '/about': typeof LayoutAboutRoute
   '/contact': typeof LayoutContactRoute
   '/services': typeof LayoutServicesRoute
-  '/academy/dashboard': typeof AcademyDashboardRoute
-  '/mission-hub/academy-users': typeof MissionHubAcademyUsersRoute
   '/mission-hub/ai-providers': typeof MissionHubAiProvidersRoute
   '/mission-hub/contacts': typeof MissionHubContactsRoute
   '/mission-hub/dashboard': typeof MissionHubDashboardRoute
@@ -875,6 +840,7 @@ export interface FileRoutesByFullPath {
   '/mission-hub/reset-password': typeof MissionHubResetPasswordRoute
   '/mission-hub/service-requests': typeof MissionHubServiceRequestsRoute
   '/mission-hub/settings': typeof MissionHubSettingsRoute
+  '/mission-hub/usage-report': typeof MissionHubUsageReportRoute
   '/mission-hub/users': typeof MissionHubUsersRoute
   '/mission-hub/waitlist': typeof MissionHubWaitlistRoute
   '/pilot/login': typeof PilotLoginRoute
@@ -886,6 +852,7 @@ export interface FileRoutesByFullPath {
   '/the-hangar/aircraft-design': typeof TheHangarAircraftDesignRoute
   '/the-hangar/bernoulli': typeof TheHangarBernoulliRoute
   '/the-hangar/cad-design': typeof TheHangarCadDesignRoute
+  '/the-hangar/cad-outputs': typeof TheHangarCadOutputsRoute
   '/the-hangar/certification': typeof TheHangarCertificationRoute
   '/the-hangar/cfd-analysis': typeof TheHangarCfdAnalysisRoute
   '/the-hangar/concept': typeof TheHangarConceptRoute
@@ -900,7 +867,6 @@ export interface FileRoutesByFullPath {
   '/the-hangar/structural': typeof TheHangarStructuralRoute
   '/the-hangar/validation': typeof TheHangarValidationRoute
   '/the-hangar/welcome': typeof TheHangarWelcomeRoute
-  '/academy/': typeof AcademyIndexRoute
   '/mission-hub/': typeof MissionHubIndexRoute
   '/pilot/': typeof PilotIndexRoute
   '/t-h/': typeof THIndexRoute
@@ -932,6 +898,7 @@ export interface FileRoutesByFullPath {
   '/api/hangar/vehicle-design-files': typeof ApiHangarVehicleDesignFilesRoute
   '/api/harness/call': typeof ApiHarnessCallRoute
   '/api/mission-hub/service-enquiries': typeof ApiMissionHubServiceEnquiriesRoute
+  '/api/mission-hub/usage-report': typeof ApiMissionHubUsageReportRoute
   '/api/services/enquiry': typeof ApiServicesEnquiryRoute
   '/mission-hub/agents/bernoulli': typeof MissionHubAgentsBernoulliRoute
   '/mission-hub/raman/$engagementId': typeof MissionHubRamanEngagementIdRoute
@@ -939,7 +906,6 @@ export interface FileRoutesByFullPath {
   '/pilot/missions/$id': typeof PilotMissionsIdRoute
   '/mission-hub/raman/': typeof MissionHubRamanIndexRoute
   '/pilot/missions/': typeof PilotMissionsIndexRoute
-  '/academy/courses/$slug/learn': typeof AcademyCoursesSlugLearnRoute
   '/api/hangar/process-bernoulli/review': typeof ApiHangarProcessBernoulliReviewRoute
   '/api/hangar/process-cad-design/model-generation': typeof ApiHangarProcessCadDesignModelGenerationRoute
   '/api/hangar/process-certification/regulatory-mapping': typeof ApiHangarProcessCertificationRegulatoryMappingRoute
@@ -973,9 +939,6 @@ export interface FileRoutesByFullPath {
   '/api/hangar/vehicle-design/run': typeof ApiHangarVehicleDesignRunRoute
   '/api/hangar/vehicle-design/save': typeof ApiHangarVehicleDesignSaveRoute
   '/mission-hub/raman/verify/$code': typeof MissionHubRamanVerifyCodeRoute
-  '/academy/courses/$slug/modules/$moduleId': typeof AcademyCoursesSlugModulesModuleIdRoute
-  '/academy/module/$moduleId/lesson/$lessonId': typeof AcademyModuleModuleIdLessonLessonIdRoute
-  '/academy/module/$moduleId/quiz/$quizId': typeof AcademyModuleModuleIdQuizQuizIdRoute
   '/api/hangar/raman/engagements/$id': typeof ApiHangarRamanEngagementsIdRouteWithChildren
   '/api/hangar/raman/lever-ranges/$engagementId': typeof ApiHangarRamanLeverRangesEngagementIdRoute
   '/api/hangar/raman/propellers/load': typeof ApiHangarRamanPropellersLoadRoute
@@ -994,8 +957,6 @@ export interface FileRoutesByTo {
   '/about': typeof LayoutAboutRoute
   '/contact': typeof LayoutContactRoute
   '/services': typeof LayoutServicesRoute
-  '/academy/dashboard': typeof AcademyDashboardRoute
-  '/mission-hub/academy-users': typeof MissionHubAcademyUsersRoute
   '/mission-hub/ai-providers': typeof MissionHubAiProvidersRoute
   '/mission-hub/contacts': typeof MissionHubContactsRoute
   '/mission-hub/dashboard': typeof MissionHubDashboardRoute
@@ -1003,6 +964,7 @@ export interface FileRoutesByTo {
   '/mission-hub/reset-password': typeof MissionHubResetPasswordRoute
   '/mission-hub/service-requests': typeof MissionHubServiceRequestsRoute
   '/mission-hub/settings': typeof MissionHubSettingsRoute
+  '/mission-hub/usage-report': typeof MissionHubUsageReportRoute
   '/mission-hub/users': typeof MissionHubUsersRoute
   '/mission-hub/waitlist': typeof MissionHubWaitlistRoute
   '/pilot/login': typeof PilotLoginRoute
@@ -1014,6 +976,7 @@ export interface FileRoutesByTo {
   '/the-hangar/aircraft-design': typeof TheHangarAircraftDesignRoute
   '/the-hangar/bernoulli': typeof TheHangarBernoulliRoute
   '/the-hangar/cad-design': typeof TheHangarCadDesignRoute
+  '/the-hangar/cad-outputs': typeof TheHangarCadOutputsRoute
   '/the-hangar/certification': typeof TheHangarCertificationRoute
   '/the-hangar/cfd-analysis': typeof TheHangarCfdAnalysisRoute
   '/the-hangar/concept': typeof TheHangarConceptRoute
@@ -1029,7 +992,6 @@ export interface FileRoutesByTo {
   '/the-hangar/validation': typeof TheHangarValidationRoute
   '/the-hangar/welcome': typeof TheHangarWelcomeRoute
   '/': typeof LayoutIndexRoute
-  '/academy': typeof AcademyIndexRoute
   '/mission-hub': typeof MissionHubIndexRoute
   '/pilot': typeof PilotIndexRoute
   '/t-h': typeof THIndexRoute
@@ -1061,6 +1023,7 @@ export interface FileRoutesByTo {
   '/api/hangar/vehicle-design-files': typeof ApiHangarVehicleDesignFilesRoute
   '/api/harness/call': typeof ApiHarnessCallRoute
   '/api/mission-hub/service-enquiries': typeof ApiMissionHubServiceEnquiriesRoute
+  '/api/mission-hub/usage-report': typeof ApiMissionHubUsageReportRoute
   '/api/services/enquiry': typeof ApiServicesEnquiryRoute
   '/mission-hub/agents/bernoulli': typeof MissionHubAgentsBernoulliRoute
   '/mission-hub/raman/$engagementId': typeof MissionHubRamanEngagementIdRoute
@@ -1068,7 +1031,6 @@ export interface FileRoutesByTo {
   '/pilot/missions/$id': typeof PilotMissionsIdRoute
   '/mission-hub/raman': typeof MissionHubRamanIndexRoute
   '/pilot/missions': typeof PilotMissionsIndexRoute
-  '/academy/courses/$slug/learn': typeof AcademyCoursesSlugLearnRoute
   '/api/hangar/process-bernoulli/review': typeof ApiHangarProcessBernoulliReviewRoute
   '/api/hangar/process-cad-design/model-generation': typeof ApiHangarProcessCadDesignModelGenerationRoute
   '/api/hangar/process-certification/regulatory-mapping': typeof ApiHangarProcessCertificationRegulatoryMappingRoute
@@ -1102,9 +1064,6 @@ export interface FileRoutesByTo {
   '/api/hangar/vehicle-design/run': typeof ApiHangarVehicleDesignRunRoute
   '/api/hangar/vehicle-design/save': typeof ApiHangarVehicleDesignSaveRoute
   '/mission-hub/raman/verify/$code': typeof MissionHubRamanVerifyCodeRoute
-  '/academy/courses/$slug/modules/$moduleId': typeof AcademyCoursesSlugModulesModuleIdRoute
-  '/academy/module/$moduleId/lesson/$lessonId': typeof AcademyModuleModuleIdLessonLessonIdRoute
-  '/academy/module/$moduleId/quiz/$quizId': typeof AcademyModuleModuleIdQuizQuizIdRoute
   '/api/hangar/raman/engagements/$id': typeof ApiHangarRamanEngagementsIdRouteWithChildren
   '/api/hangar/raman/lever-ranges/$engagementId': typeof ApiHangarRamanLeverRangesEngagementIdRoute
   '/api/hangar/raman/propellers/load': typeof ApiHangarRamanPropellersLoadRoute
@@ -1120,7 +1079,6 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_layout': typeof LayoutRouteWithChildren
-  '/academy': typeof AcademyRouteWithChildren
   '/field': typeof FieldRoute
   '/mission-hub': typeof MissionHubRouteWithChildren
   '/pilot': typeof PilotRouteWithChildren
@@ -1129,8 +1087,6 @@ export interface FileRoutesById {
   '/_layout/about': typeof LayoutAboutRoute
   '/_layout/contact': typeof LayoutContactRoute
   '/_layout/services': typeof LayoutServicesRoute
-  '/academy/dashboard': typeof AcademyDashboardRoute
-  '/mission-hub/academy-users': typeof MissionHubAcademyUsersRoute
   '/mission-hub/ai-providers': typeof MissionHubAiProvidersRoute
   '/mission-hub/contacts': typeof MissionHubContactsRoute
   '/mission-hub/dashboard': typeof MissionHubDashboardRoute
@@ -1138,6 +1094,7 @@ export interface FileRoutesById {
   '/mission-hub/reset-password': typeof MissionHubResetPasswordRoute
   '/mission-hub/service-requests': typeof MissionHubServiceRequestsRoute
   '/mission-hub/settings': typeof MissionHubSettingsRoute
+  '/mission-hub/usage-report': typeof MissionHubUsageReportRoute
   '/mission-hub/users': typeof MissionHubUsersRoute
   '/mission-hub/waitlist': typeof MissionHubWaitlistRoute
   '/pilot/login': typeof PilotLoginRoute
@@ -1149,6 +1106,7 @@ export interface FileRoutesById {
   '/the-hangar/aircraft-design': typeof TheHangarAircraftDesignRoute
   '/the-hangar/bernoulli': typeof TheHangarBernoulliRoute
   '/the-hangar/cad-design': typeof TheHangarCadDesignRoute
+  '/the-hangar/cad-outputs': typeof TheHangarCadOutputsRoute
   '/the-hangar/certification': typeof TheHangarCertificationRoute
   '/the-hangar/cfd-analysis': typeof TheHangarCfdAnalysisRoute
   '/the-hangar/concept': typeof TheHangarConceptRoute
@@ -1164,7 +1122,6 @@ export interface FileRoutesById {
   '/the-hangar/validation': typeof TheHangarValidationRoute
   '/the-hangar/welcome': typeof TheHangarWelcomeRoute
   '/_layout/': typeof LayoutIndexRoute
-  '/academy/': typeof AcademyIndexRoute
   '/mission-hub/': typeof MissionHubIndexRoute
   '/pilot/': typeof PilotIndexRoute
   '/t-h/': typeof THIndexRoute
@@ -1196,6 +1153,7 @@ export interface FileRoutesById {
   '/api/hangar/vehicle-design-files': typeof ApiHangarVehicleDesignFilesRoute
   '/api/harness/call': typeof ApiHarnessCallRoute
   '/api/mission-hub/service-enquiries': typeof ApiMissionHubServiceEnquiriesRoute
+  '/api/mission-hub/usage-report': typeof ApiMissionHubUsageReportRoute
   '/api/services/enquiry': typeof ApiServicesEnquiryRoute
   '/mission-hub/agents/bernoulli': typeof MissionHubAgentsBernoulliRoute
   '/mission-hub/raman/$engagementId': typeof MissionHubRamanEngagementIdRoute
@@ -1203,7 +1161,6 @@ export interface FileRoutesById {
   '/pilot/missions/$id': typeof PilotMissionsIdRoute
   '/mission-hub/raman/': typeof MissionHubRamanIndexRoute
   '/pilot/missions/': typeof PilotMissionsIndexRoute
-  '/academy/courses/$slug/learn': typeof AcademyCoursesSlugLearnRoute
   '/api/hangar/process-bernoulli/review': typeof ApiHangarProcessBernoulliReviewRoute
   '/api/hangar/process-cad-design/model-generation': typeof ApiHangarProcessCadDesignModelGenerationRoute
   '/api/hangar/process-certification/regulatory-mapping': typeof ApiHangarProcessCertificationRegulatoryMappingRoute
@@ -1237,9 +1194,6 @@ export interface FileRoutesById {
   '/api/hangar/vehicle-design/run': typeof ApiHangarVehicleDesignRunRoute
   '/api/hangar/vehicle-design/save': typeof ApiHangarVehicleDesignSaveRoute
   '/mission-hub/raman/verify/$code': typeof MissionHubRamanVerifyCodeRoute
-  '/academy/courses/$slug/modules/$moduleId': typeof AcademyCoursesSlugModulesModuleIdRoute
-  '/academy/module/$moduleId/lesson/$lessonId': typeof AcademyModuleModuleIdLessonLessonIdRoute
-  '/academy/module/$moduleId/quiz/$quizId': typeof AcademyModuleModuleIdQuizQuizIdRoute
   '/api/hangar/raman/engagements/$id': typeof ApiHangarRamanEngagementsIdRouteWithChildren
   '/api/hangar/raman/lever-ranges/$engagementId': typeof ApiHangarRamanLeverRangesEngagementIdRoute
   '/api/hangar/raman/propellers/load': typeof ApiHangarRamanPropellersLoadRoute
@@ -1256,7 +1210,6 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/academy'
     | '/field'
     | '/mission-hub'
     | '/pilot'
@@ -1265,8 +1218,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/services'
-    | '/academy/dashboard'
-    | '/mission-hub/academy-users'
     | '/mission-hub/ai-providers'
     | '/mission-hub/contacts'
     | '/mission-hub/dashboard'
@@ -1274,6 +1225,7 @@ export interface FileRouteTypes {
     | '/mission-hub/reset-password'
     | '/mission-hub/service-requests'
     | '/mission-hub/settings'
+    | '/mission-hub/usage-report'
     | '/mission-hub/users'
     | '/mission-hub/waitlist'
     | '/pilot/login'
@@ -1285,6 +1237,7 @@ export interface FileRouteTypes {
     | '/the-hangar/aircraft-design'
     | '/the-hangar/bernoulli'
     | '/the-hangar/cad-design'
+    | '/the-hangar/cad-outputs'
     | '/the-hangar/certification'
     | '/the-hangar/cfd-analysis'
     | '/the-hangar/concept'
@@ -1299,7 +1252,6 @@ export interface FileRouteTypes {
     | '/the-hangar/structural'
     | '/the-hangar/validation'
     | '/the-hangar/welcome'
-    | '/academy/'
     | '/mission-hub/'
     | '/pilot/'
     | '/t-h/'
@@ -1331,6 +1283,7 @@ export interface FileRouteTypes {
     | '/api/hangar/vehicle-design-files'
     | '/api/harness/call'
     | '/api/mission-hub/service-enquiries'
+    | '/api/mission-hub/usage-report'
     | '/api/services/enquiry'
     | '/mission-hub/agents/bernoulli'
     | '/mission-hub/raman/$engagementId'
@@ -1338,7 +1291,6 @@ export interface FileRouteTypes {
     | '/pilot/missions/$id'
     | '/mission-hub/raman/'
     | '/pilot/missions/'
-    | '/academy/courses/$slug/learn'
     | '/api/hangar/process-bernoulli/review'
     | '/api/hangar/process-cad-design/model-generation'
     | '/api/hangar/process-certification/regulatory-mapping'
@@ -1372,9 +1324,6 @@ export interface FileRouteTypes {
     | '/api/hangar/vehicle-design/run'
     | '/api/hangar/vehicle-design/save'
     | '/mission-hub/raman/verify/$code'
-    | '/academy/courses/$slug/modules/$moduleId'
-    | '/academy/module/$moduleId/lesson/$lessonId'
-    | '/academy/module/$moduleId/quiz/$quizId'
     | '/api/hangar/raman/engagements/$id'
     | '/api/hangar/raman/lever-ranges/$engagementId'
     | '/api/hangar/raman/propellers/load'
@@ -1393,8 +1342,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/services'
-    | '/academy/dashboard'
-    | '/mission-hub/academy-users'
     | '/mission-hub/ai-providers'
     | '/mission-hub/contacts'
     | '/mission-hub/dashboard'
@@ -1402,6 +1349,7 @@ export interface FileRouteTypes {
     | '/mission-hub/reset-password'
     | '/mission-hub/service-requests'
     | '/mission-hub/settings'
+    | '/mission-hub/usage-report'
     | '/mission-hub/users'
     | '/mission-hub/waitlist'
     | '/pilot/login'
@@ -1413,6 +1361,7 @@ export interface FileRouteTypes {
     | '/the-hangar/aircraft-design'
     | '/the-hangar/bernoulli'
     | '/the-hangar/cad-design'
+    | '/the-hangar/cad-outputs'
     | '/the-hangar/certification'
     | '/the-hangar/cfd-analysis'
     | '/the-hangar/concept'
@@ -1428,7 +1377,6 @@ export interface FileRouteTypes {
     | '/the-hangar/validation'
     | '/the-hangar/welcome'
     | '/'
-    | '/academy'
     | '/mission-hub'
     | '/pilot'
     | '/t-h'
@@ -1460,6 +1408,7 @@ export interface FileRouteTypes {
     | '/api/hangar/vehicle-design-files'
     | '/api/harness/call'
     | '/api/mission-hub/service-enquiries'
+    | '/api/mission-hub/usage-report'
     | '/api/services/enquiry'
     | '/mission-hub/agents/bernoulli'
     | '/mission-hub/raman/$engagementId'
@@ -1467,7 +1416,6 @@ export interface FileRouteTypes {
     | '/pilot/missions/$id'
     | '/mission-hub/raman'
     | '/pilot/missions'
-    | '/academy/courses/$slug/learn'
     | '/api/hangar/process-bernoulli/review'
     | '/api/hangar/process-cad-design/model-generation'
     | '/api/hangar/process-certification/regulatory-mapping'
@@ -1501,9 +1449,6 @@ export interface FileRouteTypes {
     | '/api/hangar/vehicle-design/run'
     | '/api/hangar/vehicle-design/save'
     | '/mission-hub/raman/verify/$code'
-    | '/academy/courses/$slug/modules/$moduleId'
-    | '/academy/module/$moduleId/lesson/$lessonId'
-    | '/academy/module/$moduleId/quiz/$quizId'
     | '/api/hangar/raman/engagements/$id'
     | '/api/hangar/raman/lever-ranges/$engagementId'
     | '/api/hangar/raman/propellers/load'
@@ -1518,7 +1463,6 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_layout'
-    | '/academy'
     | '/field'
     | '/mission-hub'
     | '/pilot'
@@ -1527,8 +1471,6 @@ export interface FileRouteTypes {
     | '/_layout/about'
     | '/_layout/contact'
     | '/_layout/services'
-    | '/academy/dashboard'
-    | '/mission-hub/academy-users'
     | '/mission-hub/ai-providers'
     | '/mission-hub/contacts'
     | '/mission-hub/dashboard'
@@ -1536,6 +1478,7 @@ export interface FileRouteTypes {
     | '/mission-hub/reset-password'
     | '/mission-hub/service-requests'
     | '/mission-hub/settings'
+    | '/mission-hub/usage-report'
     | '/mission-hub/users'
     | '/mission-hub/waitlist'
     | '/pilot/login'
@@ -1547,6 +1490,7 @@ export interface FileRouteTypes {
     | '/the-hangar/aircraft-design'
     | '/the-hangar/bernoulli'
     | '/the-hangar/cad-design'
+    | '/the-hangar/cad-outputs'
     | '/the-hangar/certification'
     | '/the-hangar/cfd-analysis'
     | '/the-hangar/concept'
@@ -1562,7 +1506,6 @@ export interface FileRouteTypes {
     | '/the-hangar/validation'
     | '/the-hangar/welcome'
     | '/_layout/'
-    | '/academy/'
     | '/mission-hub/'
     | '/pilot/'
     | '/t-h/'
@@ -1594,6 +1537,7 @@ export interface FileRouteTypes {
     | '/api/hangar/vehicle-design-files'
     | '/api/harness/call'
     | '/api/mission-hub/service-enquiries'
+    | '/api/mission-hub/usage-report'
     | '/api/services/enquiry'
     | '/mission-hub/agents/bernoulli'
     | '/mission-hub/raman/$engagementId'
@@ -1601,7 +1545,6 @@ export interface FileRouteTypes {
     | '/pilot/missions/$id'
     | '/mission-hub/raman/'
     | '/pilot/missions/'
-    | '/academy/courses/$slug/learn'
     | '/api/hangar/process-bernoulli/review'
     | '/api/hangar/process-cad-design/model-generation'
     | '/api/hangar/process-certification/regulatory-mapping'
@@ -1635,9 +1578,6 @@ export interface FileRouteTypes {
     | '/api/hangar/vehicle-design/run'
     | '/api/hangar/vehicle-design/save'
     | '/mission-hub/raman/verify/$code'
-    | '/academy/courses/$slug/modules/$moduleId'
-    | '/academy/module/$moduleId/lesson/$lessonId'
-    | '/academy/module/$moduleId/quiz/$quizId'
     | '/api/hangar/raman/engagements/$id'
     | '/api/hangar/raman/lever-ranges/$engagementId'
     | '/api/hangar/raman/propellers/load'
@@ -1653,7 +1593,6 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   LayoutRoute: typeof LayoutRouteWithChildren
-  AcademyRoute: typeof AcademyRouteWithChildren
   FieldRoute: typeof FieldRoute
   MissionHubRoute: typeof MissionHubRouteWithChildren
   PilotRoute: typeof PilotRouteWithChildren
@@ -1685,7 +1624,9 @@ export interface RootRouteChildren {
   ApiHangarStructuralsRoute: typeof ApiHangarStructuralsRoute
   ApiHangarValidationsRoute: typeof ApiHangarValidationsRoute
   ApiHangarVehicleDesignFilesRoute: typeof ApiHangarVehicleDesignFilesRoute
+  ApiHarnessCallRoute: typeof ApiHarnessCallRoute
   ApiMissionHubServiceEnquiriesRoute: typeof ApiMissionHubServiceEnquiriesRoute
+  ApiMissionHubUsageReportRoute: typeof ApiMissionHubUsageReportRoute
   ApiServicesEnquiryRoute: typeof ApiServicesEnquiryRoute
   ApiHangarProcessBernoulliReviewRoute: typeof ApiHangarProcessBernoulliReviewRoute
   ApiHangarProcessCadDesignModelGenerationRoute: typeof ApiHangarProcessCadDesignModelGenerationRoute
@@ -1732,13 +1673,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof LayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/academy': {
-      id: '/academy'
-      path: '/academy'
-      fullPath: '/academy'
-      preLoaderRoute: typeof AcademyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/field': {
@@ -1804,32 +1738,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutServicesRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/academy/': {
-      id: '/academy/'
-      path: '/'
-      fullPath: '/academy/'
-      preLoaderRoute: typeof AcademyIndexRouteImport
-      parentRoute: typeof AcademyRoute
-    }
-    '/academy/dashboard': {
-      id: '/academy/dashboard'
-      path: '/dashboard'
-      fullPath: '/academy/dashboard'
-      preLoaderRoute: typeof AcademyDashboardRouteImport
-      parentRoute: typeof AcademyRoute
-    }
     '/mission-hub/': {
       id: '/mission-hub/'
       path: '/'
       fullPath: '/mission-hub/'
       preLoaderRoute: typeof MissionHubIndexRouteImport
-      parentRoute: typeof MissionHubRoute
-    }
-    '/mission-hub/academy-users': {
-      id: '/mission-hub/academy-users'
-      path: '/academy-users'
-      fullPath: '/mission-hub/academy-users'
-      preLoaderRoute: typeof MissionHubAcademyUsersRouteImport
       parentRoute: typeof MissionHubRoute
     }
     '/mission-hub/ai-providers': {
@@ -1879,6 +1792,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/mission-hub/settings'
       preLoaderRoute: typeof MissionHubSettingsRouteImport
+      parentRoute: typeof MissionHubRoute
+    }
+    '/mission-hub/usage-report': {
+      id: '/mission-hub/usage-report'
+      path: '/usage-report'
+      fullPath: '/mission-hub/usage-report'
+      preLoaderRoute: typeof MissionHubUsageReportRouteImport
       parentRoute: typeof MissionHubRoute
     }
     '/mission-hub/users': {
@@ -1977,6 +1897,13 @@ declare module '@tanstack/react-router' {
       path: '/cad-design'
       fullPath: '/the-hangar/cad-design'
       preLoaderRoute: typeof TheHangarCadDesignRouteImport
+      parentRoute: typeof TheHangarRoute
+    }
+    '/the-hangar/cad-outputs': {
+      id: '/the-hangar/cad-outputs'
+      path: '/cad-outputs'
+      fullPath: '/the-hangar/cad-outputs'
+      preLoaderRoute: typeof TheHangarCadOutputsRouteImport
       parentRoute: typeof TheHangarRoute
     }
     '/the-hangar/certification': {
@@ -2254,16 +2181,23 @@ declare module '@tanstack/react-router' {
     }
     '/api/harness/call': {
       id: '/api/harness/call'
-      path: '/call'
+      path: '/api/harness/call'
       fullPath: '/api/harness/call'
       preLoaderRoute: typeof ApiHarnessCallRouteImport
-      parentRoute: typeof ApiHarnessRoute
+      parentRoute: typeof rootRouteImport
     }
     '/api/mission-hub/service-enquiries': {
       id: '/api/mission-hub/service-enquiries'
       path: '/api/mission-hub/service-enquiries'
       fullPath: '/api/mission-hub/service-enquiries'
       preLoaderRoute: typeof ApiMissionHubServiceEnquiriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mission-hub/usage-report': {
+      id: '/api/mission-hub/usage-report'
+      path: '/api/mission-hub/usage-report'
+      fullPath: '/api/mission-hub/usage-report'
+      preLoaderRoute: typeof ApiMissionHubUsageReportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/services/enquiry': {
@@ -2314,13 +2248,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/pilot/missions/$id'
       preLoaderRoute: typeof PilotMissionsIdRouteImport
       parentRoute: typeof PilotRoute
-    }
-    '/academy/courses/$slug/learn': {
-      id: '/academy/courses/$slug/learn'
-      path: '/courses/$slug/learn'
-      fullPath: '/academy/courses/$slug/learn'
-      preLoaderRoute: typeof AcademyCoursesSlugLearnRouteImport
-      parentRoute: typeof AcademyRoute
     }
     '/api/hangar/process-bernoulli/review': {
       id: '/api/hangar/process-bernoulli/review'
@@ -2553,27 +2480,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MissionHubRamanVerifyCodeRouteImport
       parentRoute: typeof MissionHubRoute
     }
-    '/academy/courses/$slug/modules/$moduleId': {
-      id: '/academy/courses/$slug/modules/$moduleId'
-      path: '/courses/$slug/modules/$moduleId'
-      fullPath: '/academy/courses/$slug/modules/$moduleId'
-      preLoaderRoute: typeof AcademyCoursesSlugModulesModuleIdRouteImport
-      parentRoute: typeof AcademyRoute
-    }
-    '/academy/module/$moduleId/lesson/$lessonId': {
-      id: '/academy/module/$moduleId/lesson/$lessonId'
-      path: '/module/$moduleId/lesson/$lessonId'
-      fullPath: '/academy/module/$moduleId/lesson/$lessonId'
-      preLoaderRoute: typeof AcademyModuleModuleIdLessonLessonIdRouteImport
-      parentRoute: typeof AcademyRoute
-    }
-    '/academy/module/$moduleId/quiz/$quizId': {
-      id: '/academy/module/$moduleId/quiz/$quizId'
-      path: '/module/$moduleId/quiz/$quizId'
-      fullPath: '/academy/module/$moduleId/quiz/$quizId'
-      preLoaderRoute: typeof AcademyModuleModuleIdQuizQuizIdRouteImport
-      parentRoute: typeof AcademyRoute
-    }
     '/api/hangar/raman/engagements/$id': {
       id: '/api/hangar/raman/engagements/$id'
       path: '/$id'
@@ -2673,31 +2579,7 @@ const LayoutRouteChildren: LayoutRouteChildren = {
 const LayoutRouteWithChildren =
   LayoutRoute._addFileChildren(LayoutRouteChildren)
 
-interface AcademyRouteChildren {
-  AcademyDashboardRoute: typeof AcademyDashboardRoute
-  AcademyIndexRoute: typeof AcademyIndexRoute
-  AcademyCoursesSlugLearnRoute: typeof AcademyCoursesSlugLearnRoute
-  AcademyCoursesSlugModulesModuleIdRoute: typeof AcademyCoursesSlugModulesModuleIdRoute
-  AcademyModuleModuleIdLessonLessonIdRoute: typeof AcademyModuleModuleIdLessonLessonIdRoute
-  AcademyModuleModuleIdQuizQuizIdRoute: typeof AcademyModuleModuleIdQuizQuizIdRoute
-}
-
-const AcademyRouteChildren: AcademyRouteChildren = {
-  AcademyDashboardRoute: AcademyDashboardRoute,
-  AcademyIndexRoute: AcademyIndexRoute,
-  AcademyCoursesSlugLearnRoute: AcademyCoursesSlugLearnRoute,
-  AcademyCoursesSlugModulesModuleIdRoute:
-    AcademyCoursesSlugModulesModuleIdRoute,
-  AcademyModuleModuleIdLessonLessonIdRoute:
-    AcademyModuleModuleIdLessonLessonIdRoute,
-  AcademyModuleModuleIdQuizQuizIdRoute: AcademyModuleModuleIdQuizQuizIdRoute,
-}
-
-const AcademyRouteWithChildren =
-  AcademyRoute._addFileChildren(AcademyRouteChildren)
-
 interface MissionHubRouteChildren {
-  MissionHubAcademyUsersRoute: typeof MissionHubAcademyUsersRoute
   MissionHubAiProvidersRoute: typeof MissionHubAiProvidersRoute
   MissionHubContactsRoute: typeof MissionHubContactsRoute
   MissionHubDashboardRoute: typeof MissionHubDashboardRoute
@@ -2705,6 +2587,7 @@ interface MissionHubRouteChildren {
   MissionHubResetPasswordRoute: typeof MissionHubResetPasswordRoute
   MissionHubServiceRequestsRoute: typeof MissionHubServiceRequestsRoute
   MissionHubSettingsRoute: typeof MissionHubSettingsRoute
+  MissionHubUsageReportRoute: typeof MissionHubUsageReportRoute
   MissionHubUsersRoute: typeof MissionHubUsersRoute
   MissionHubWaitlistRoute: typeof MissionHubWaitlistRoute
   MissionHubIndexRoute: typeof MissionHubIndexRoute
@@ -2716,7 +2599,6 @@ interface MissionHubRouteChildren {
 }
 
 const MissionHubRouteChildren: MissionHubRouteChildren = {
-  MissionHubAcademyUsersRoute: MissionHubAcademyUsersRoute,
   MissionHubAiProvidersRoute: MissionHubAiProvidersRoute,
   MissionHubContactsRoute: MissionHubContactsRoute,
   MissionHubDashboardRoute: MissionHubDashboardRoute,
@@ -2724,6 +2606,7 @@ const MissionHubRouteChildren: MissionHubRouteChildren = {
   MissionHubResetPasswordRoute: MissionHubResetPasswordRoute,
   MissionHubServiceRequestsRoute: MissionHubServiceRequestsRoute,
   MissionHubSettingsRoute: MissionHubSettingsRoute,
+  MissionHubUsageReportRoute: MissionHubUsageReportRoute,
   MissionHubUsersRoute: MissionHubUsersRoute,
   MissionHubWaitlistRoute: MissionHubWaitlistRoute,
   MissionHubIndexRoute: MissionHubIndexRoute,
@@ -2765,6 +2648,7 @@ interface TheHangarRouteChildren {
   TheHangarAircraftDesignRoute: typeof TheHangarAircraftDesignRoute
   TheHangarBernoulliRoute: typeof TheHangarBernoulliRoute
   TheHangarCadDesignRoute: typeof TheHangarCadDesignRoute
+  TheHangarCadOutputsRoute: typeof TheHangarCadOutputsRoute
   TheHangarCertificationRoute: typeof TheHangarCertificationRoute
   TheHangarCfdAnalysisRoute: typeof TheHangarCfdAnalysisRoute
   TheHangarConceptRoute: typeof TheHangarConceptRoute
@@ -2787,6 +2671,7 @@ const TheHangarRouteChildren: TheHangarRouteChildren = {
   TheHangarAircraftDesignRoute: TheHangarAircraftDesignRoute,
   TheHangarBernoulliRoute: TheHangarBernoulliRoute,
   TheHangarCadDesignRoute: TheHangarCadDesignRoute,
+  TheHangarCadOutputsRoute: TheHangarCadOutputsRoute,
   TheHangarCertificationRoute: TheHangarCertificationRoute,
   TheHangarCfdAnalysisRoute: TheHangarCfdAnalysisRoute,
   TheHangarConceptRoute: TheHangarConceptRoute,
@@ -2873,7 +2758,6 @@ const ApiHangarRamanPropellersRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   LayoutRoute: LayoutRouteWithChildren,
-  AcademyRoute: AcademyRouteWithChildren,
   FieldRoute: FieldRoute,
   MissionHubRoute: MissionHubRouteWithChildren,
   PilotRoute: PilotRouteWithChildren,
@@ -2905,7 +2789,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiHangarStructuralsRoute: ApiHangarStructuralsRoute,
   ApiHangarValidationsRoute: ApiHangarValidationsRoute,
   ApiHangarVehicleDesignFilesRoute: ApiHangarVehicleDesignFilesRoute,
+  ApiHarnessCallRoute: ApiHarnessCallRoute,
   ApiMissionHubServiceEnquiriesRoute: ApiMissionHubServiceEnquiriesRoute,
+  ApiMissionHubUsageReportRoute: ApiMissionHubUsageReportRoute,
   ApiServicesEnquiryRoute: ApiServicesEnquiryRoute,
   ApiHangarProcessBernoulliReviewRoute: ApiHangarProcessBernoulliReviewRoute,
   ApiHangarProcessCadDesignModelGenerationRoute:
